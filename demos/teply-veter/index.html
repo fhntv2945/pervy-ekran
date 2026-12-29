@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1c241b">
+  <title>Тёплый ветер — кофейня и пекарня в Барнауле</title>
+  <meta name="description" content="Тёплый ветер — городская кофейня с собственной обжаркой, свежей выпечкой и завтраками весь день. Демо-сайт кофейни.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4ecdf;
+      --paper-deep: #e9dcc8;
+      --ink: #241911;
+      --ink-soft: #5f5042;
+      --accent: #bf5a2f;
+      --accent-hot: #d9703d;
+      --gold: #e6b46a;
+      --forest: #1c241b;
+      --forest-2: #263024;
+      --cream: #fff8ec;
+      --line: rgba(36, 25, 17, .14);
+      --radius: 22px;
+      --pad: clamp(20px, 5vw, 72px);
+      --display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body.menu-open { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    ::selection { background: var(--accent); color: var(--cream); }
+    :focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 4px; border-radius: 4px; }
+
+    .wrap { width: min(1240px, 100% - var(--pad) * 2); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    .eyebrow.light { color: var(--gold); }
+    h1, h2, h3, .display { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; line-height: 1.02; margin: 0; }
+    h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+    h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+    p { margin: 0; }
+    .lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.75; color: var(--ink-soft); }
+    .section { padding: clamp(72px, 10vw, 140px) 0; position: relative; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: clamp(40px, 6vw, 76px); }
+    .section-head p { max-width: 460px; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 52px; padding: 14px 26px; border-radius: 100px;
+      border: 1px solid transparent; font-size: 14px; font-weight: 700; letter-spacing: .02em;
+      transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-solid { background: var(--accent); color: var(--cream); }
+    .btn-solid:hover { background: var(--accent-hot); }
+    .btn-light { background: var(--cream); color: var(--ink); }
+    .btn-light:hover { background: #fff; }
+    .btn-ghost { border-color: rgba(255, 248, 236, .42); color: var(--cream); }
+    .btn-ghost:hover { border-color: var(--cream); background: rgba(255, 248, 236, .1); }
+    .btn-dark { background: var(--ink); color: var(--cream); }
+    .btn-dark:hover { background: var(--accent); }
+    .arrow { width: 17px; height: 17px; flex: 0 0 auto; }
+
+    /* ---------- header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 40;
+      color: var(--cream);
+      padding: 20px 0;
+      transition: background .35s ease, color .35s ease, padding .35s ease, box-shadow .35s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(244, 236, 223, .93);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      color: var(--ink);
+      padding: 12px 0;
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid currentColor; display: grid; place-items: center; flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text b { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+    .brand-text small { font-size: 8.5px; letter-spacing: .28em; text-transform: uppercase; opacity: .72; margin-top: 5px; }
+    .nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
+    .nav a { font-size: 13px; font-weight: 600; opacity: .88; position: relative; padding: 6px 0; }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .3s ease;
+    }
+    .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .header-cta { display: inline-flex; }
+    .burger { display: none; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: transparent; align-items: center; justify-content: center; }
+    .burger span { width: 18px; height: 1.5px; background: currentColor; position: relative; display: block; }
+    .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 18px; height: 1.5px; background: currentColor; transition: transform .3s ease; }
+    .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+    .burger[aria-expanded="true"] span { background: transparent; }
+    .burger[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+    .burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 100svh; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; color: var(--cream);
+      background: var(--forest);
+      isolation: isolate;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -2; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(15, 11, 7, .72) 0%, rgba(15, 11, 7, .12) 36%, rgba(15, 11, 7, .58) 76%, rgba(15, 11, 7, .9) 100%),
+        linear-gradient(90deg, rgba(15, 11, 7, .72) 0%, rgba(15, 11, 7, .18) 62%, rgba(15, 11, 7, .3) 100%);
+    }
+    .hero-inner { padding: 170px 0 34px; }
+    .hero-kicker { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 26px; }
+    .hero-kicker::before { content: ""; width: 48px; height: 1px; background: var(--gold); }
+    .hero h1 { font-size: clamp(3.3rem, 8.6vw, 8rem); max-width: 1050px; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+    .hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 34px; margin-top: 38px; }
+    .hero-copy { max-width: 480px; }
+    .hero-copy p { color: rgba(255, 248, 236, .8); font-size: clamp(1rem, 1.4vw, 1.14rem); line-height: 1.7; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-side {
+      display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+      padding: 18px 20px; border: 1px solid rgba(255, 248, 236, .22); border-radius: 16px;
+      background: rgba(20, 14, 9, .26); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      font-size: 12.5px; line-height: 1.55; color: rgba(255, 248, 236, .84);
+    }
+    .hero-side b { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+    .hero-meta { margin-top: clamp(46px, 8vh, 92px); border-top: 1px solid rgba(255, 248, 236, .18); }
+    .hero-meta-grid { display: grid; grid-template-columns: 1.25fr 1.5fr 1fr; gap: 24px; padding: 22px 0 6px; }
+    .hero-meta-item { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 248, 236, .6); line-height: 1.65; }
+    .hero-meta-item b { display: block; color: var(--cream); font-size: 13px; letter-spacing: .08em; margin-bottom: 3px; }
+
+    /* ---------- ribbon ---------- */
+    .ribbon { background: var(--accent); color: var(--cream); overflow: hidden; }
+    .ribbon-track { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+    .ribbon-group { display: flex; align-items: center; gap: 34px; padding: 17px 17px 17px 34px; white-space: nowrap; font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+    .ribbon-group i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: 0 0 auto; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ---------- about ---------- */
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(40px, 7vw, 112px); align-items: center; }
+    .about-collage { position: relative; padding-bottom: 66px; padding-right: 58px; }
+    .about-img-main { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 4.7; box-shadow: 0 30px 70px -36px rgba(36, 25, 17, .5); }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-small {
+      position: absolute; right: 0; bottom: 0; width: 54%; aspect-ratio: 1 / 1.06;
+      border-radius: 18px; overflow: hidden; border: 8px solid var(--paper);
+      box-shadow: 0 24px 50px -28px rgba(36, 25, 17, .55);
+    }
+    .about-img-small img { width: 100%; height: 100%; object-fit: cover; }
+    .round-text {
+      position: absolute; top: -22px; right: 8px; width: 112px; height: 112px;
+      border-radius: 50%; background: var(--gold); color: var(--ink);
+      display: grid; place-items: center; text-align: center;
+      font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; line-height: 1.55;
+      transform: rotate(8deg); border: 1px solid rgba(36, 25, 17, .15);
+    }
+    .about-copy h2 { margin: 20px 0 26px; font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+    .about-copy h2 em { font-style: italic; color: var(--accent); }
+    .about-copy .lead + .lead { margin-top: 16px; }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--line); }
+    .fact { display: flex; gap: 14px; align-items: flex-start; }
+    .fact-num { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--accent); line-height: 1.2; min-width: 26px; }
+    .fact b { display: block; font-size: 14px; margin-bottom: 2px; }
+    .fact span { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; }
+
+    /* ---------- menu ---------- */
+    .menu-section { background: var(--forest); color: var(--cream); overflow: hidden; }
+    .menu-section::before {
+      content: ""; position: absolute; width: 720px; height: 720px; border-radius: 50%;
+      right: -300px; top: -260px; background: radial-gradient(circle, rgba(191, 90, 47, .3), transparent 66%);
+      pointer-events: none;
+    }
+    .menu-section .lead { color: rgba(255, 248, 236, .68); }
+    .menu-section h2 em { color: var(--gold); font-style: italic; }
+    .menu-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 90px); align-items: start; position: relative; z-index: 1; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+    .tab {
+      padding: 10px 19px; border-radius: 100px; border: 1px solid rgba(255, 248, 236, .2);
+      background: transparent; color: rgba(255, 248, 236, .72); font-size: 12px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; transition: all .25s ease;
+    }
+    .tab:hover { border-color: rgba(255, 248, 236, .5); color: var(--cream); }
+    .tab[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .menu-panel[hidden] { display: none; }
+    .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 44px; }
+    .menu-item { padding: 19px 0; border-bottom: 1px solid rgba(255, 248, 236, .13); }
+    .menu-item-top { display: flex; align-items: baseline; gap: 10px; }
+    .menu-item-name { font-family: var(--display); font-size: clamp(1.2rem, 1.8vw, 1.48rem); font-weight: 500; line-height: 1.15; }
+    .menu-item-dots { flex: 1 1 auto; border-bottom: 1px dotted rgba(255, 248, 236, .28); transform: translateY(-4px); min-width: 14px; }
+    .menu-item-price { font-size: 14px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .menu-item-desc { display: block; margin-top: 8px; font-size: 12.5px; color: rgba(255, 248, 236, .55); line-height: 1.55; max-width: 38ch; }
+    .menu-note { margin-top: 24px; font-size: 12px; color: rgba(255, 248, 236, .45); }
+    .menu-media { position: relative; }
+    .menu-media-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+    .menu-media-img img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-card {
+      position: absolute; left: -34px; bottom: 36px; width: 200px; padding: 22px 22px 20px;
+      border-radius: 18px; background: var(--paper); color: var(--ink); transform: rotate(-3deg);
+      box-shadow: 0 26px 60px -30px rgba(0, 0, 0, .75);
+    }
+    .menu-card small { display: block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .menu-card b { display: block; font-family: var(--display); font-size: 23px; line-height: 1.08; font-weight: 600; }
+    .menu-card p { margin-top: 9px; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); }
+
+    /* ---------- gallery ---------- */
+    .gallery { display: grid; grid-template-columns: 1.35fr .8fr 1fr; grid-template-rows: 210px 210px; gap: 16px; }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 18px; background: var(--paper-deep); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+    .gallery-item:hover img { transform: scale(1.045); }
+    .gallery-item figcaption {
+      position: absolute; left: 16px; bottom: 14px; padding: 7px 12px; border-radius: 100px;
+      background: rgba(20, 14, 9, .64); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      color: var(--cream); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .g-tall { grid-row: span 2; }
+    .g-wide { grid-column: span 2; }
+    .gallery-quote {
+      background: var(--gold); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      color: var(--ink); grid-column: 3; grid-row: 1 / span 2; min-height: 100%;
+    }
+    .gallery-quote .big { font-family: var(--display); font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; font-style: italic; }
+    .gallery-quote p { font-size: 12px; line-height: 1.6; color: rgba(36, 25, 17, .68); }
+
+    /* ---------- contacts ---------- */
+    .contacts { background: var(--paper-deep); overflow: hidden; }
+    .contacts-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+    .contacts h2 { margin: 20px 0 22px; }
+    .contact-list { display: grid; gap: 22px; margin-top: 34px; }
+    .contact-item { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .contact-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(36, 25, 17, .2); display: grid; place-items: center; }
+    .contact-icon svg { width: 16px; height: 16px; }
+    .contact-item small { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+    .contact-item b { display: block; font-size: 15px; font-weight: 600; line-height: 1.5; }
+    .contact-item span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+    .form-card { background: var(--cream); border-radius: var(--radius); padding: clamp(24px, 4vw, 46px); box-shadow: 0 30px 80px -50px rgba(36, 25, 17, .55); border: 1px solid rgba(36, 25, 17, .06); }
+    .form-card h3 { margin-bottom: 8px; }
+    .form-card > p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 26px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .field label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
+    .field input, .field select {
+      width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(36, 25, 17, .18); background: #fffdf8; font-size: 15px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(191, 90, 47, .12); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-note { font-size: 11.5px; line-height: 1.55; color: var(--ink-soft); margin: 6px 0 18px; }
+    .form-card .btn { width: 100%; }
+    .form-success { display: none; text-align: center; padding: 30px 6px 18px; }
+    .form-success.is-on { display: block; }
+    .form-success .seal { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); color: var(--cream); display: grid; place-items: center; margin: 0 auto 20px; }
+    .form-success .seal svg { width: 26px; height: 26px; }
+    .form-success h3 { margin-bottom: 10px; }
+    .form-success p { font-size: 13.5px; color: var(--ink-soft); max-width: 36ch; margin: 0 auto 22px; }
+    .form-card.sent form { display: none; }
+
+    /* ---------- footer ---------- */
+    .footer { background: var(--forest); color: rgba(255, 248, 236, .68); padding: 54px 0 30px; }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; padding-bottom: 34px; border-bottom: 1px solid rgba(255, 248, 236, .12); }
+    .footer .brand { color: var(--cream); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 22px; font-size: 11px; line-height: 1.7; }
+    .demo-stamp {
+      position: fixed; left: 16px; bottom: 16px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px 8px 11px;
+      background: rgba(20, 14, 9, .76); color: var(--cream); border-radius: 100px;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+      border: 1px solid rgba(255, 248, 236, .16); pointer-events: none;
+    }
+    .demo-stamp i { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    @media (max-width: 1080px) {
+      .hero-side { display: none; }
+      .about-grid { grid-template-columns: .95fr 1.05fr; gap: 48px; }
+      .menu-layout { grid-template-columns: 1fr; }
+      .menu-media { max-width: 520px; margin-top: 12px; }
+      .menu-card { left: auto; right: 22px; bottom: -22px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item { aspect-ratio: 4 / 3; }
+      .g-tall { grid-row: auto; } .g-wide { grid-column: auto; }
+      .gallery-quote { grid-column: auto; grid-row: auto; min-height: 230px; }
+    }
+    @media (max-width: 860px) {
+      .nav, .header-cta { display: none; }
+      .burger { display: inline-flex; }
+      .nav.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+        position: fixed; inset: 70px 16px auto 16px; z-index: 45;
+        background: var(--cream); color: var(--ink); border-radius: 22px; padding: 14px 22px 22px;
+        box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .5);
+      }
+      .nav.open a { width: 100%; font-family: var(--display); font-size: 28px; font-weight: 500; padding: 15px 0; border-bottom: 1px solid var(--line); }
+      .nav.open a:last-child { border-bottom: 0; }
+      .site-header.scrolled .nav.open a { color: var(--ink); }
+      .hero-inner { padding-top: 132px; }
+      .hero-meta-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .hero-meta-item:last-child { grid-column: 1 / -1; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-collage { max-width: 510px; margin-inline: auto; width: 100%; padding-right: 44px; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .section-head { margin-bottom: 42px; }
+    }
+    @media (max-width: 620px) {
+      .hero { min-height: auto; }
+      .hero-inner { padding-top: 158px; padding-bottom: 22px; }
+      .hero h1 { font-size: clamp(2.85rem, 13vw, 4.2rem); }
+      .hero-bg img { object-position: 63% center; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-side { display: flex; margin-top: 26px; }
+      .menu-list { grid-template-columns: 1fr; gap: 0; }
+      .menu-card { position: static; margin: 16px 0 0; width: auto; transform: none; display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; }
+      .menu-card small { flex: 1 1 100%; margin-bottom: 0; }
+      .menu-card b { font-size: 21px; }
+      .menu-card p { flex: 1 1 100%; margin-top: 4px; }
+      .gallery { grid-template-columns: 1fr; }
+      .gallery-item { aspect-ratio: 16 / 10; }
+      .about-facts { grid-template-columns: 1fr; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .ribbon-track { animation-duration: 22s; }
+      .demo-stamp { left: 10px; bottom: 10px; font-size: 8.5px; }
+      .footer { padding-bottom: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media print {
+      .site-header, .demo-stamp, .ribbon, .hero-bg, .hero::before { display: none !important; }
+      .hero { min-height: 0; background: var(--paper); color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:100" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-9999px'">К содержанию</a>
+
+  <header class="site-header" id="header">
+    <div class="wrap header-row">
+      <a href="#top" class="brand" aria-label="Тёплый ветер — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9Z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6H16"/><path d="M7.5 5.2c-.7-.8.4-1.4 0-2.2M10.5 5.2c-.7-.8.4-1.4 0-2.2M13.5 5.2c-.7-.8.4-1.4 0-2.2"/></svg>
+        </span>
+        <span class="brand-text"><b>тёплый ветер</b><small>coffee &amp; bakery</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#about">О кофейне</a>
+        <a href="#menu">Меню</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a class="btn btn-ghost header-cta" href="#contacts">Забронировать стол</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><img src="assets/img/hero.jpg" alt=""></div>
+      <div class="wrap hero-inner">
+        <div class="hero-kicker">Барнаул · с 2019 года</div>
+        <h1>Кофе с характером.<br>Место — <em>с душой.</em></h1>
+        <div class="hero-row">
+          <div class="hero-copy">
+            <p>Обжариваем зерно небольшими партиями, печём каждое утро и варим кофе, к которому хочется возвращаться. Завтраки — весь день.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#menu">Смотреть меню
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#contacts">Забронировать стол</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <b>Сегодня в кофейне</b>
+            <span>Фильтр «Эфиопия Гуджи» — цветочный, с ноткой абрикоса.</span>
+            <span>Свежие круассаны с миндалём — к 9:00.</span>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-grid">
+            <div class="hero-meta-item"><b>Где</b>ул. Пушкина, 12 · центр</div>
+            <div class="hero-meta-item"><b>Когда</b>Пн–Пт 08:00–22:00 · Сб–Вс 09:00–23:00</div>
+            <div class="hero-meta-item"><b>Что ещё</b>Завтраки, выпечка, кофе с собой</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <div class="ribbon-group"><span>своя обжарка</span><i></i><span>завтраки весь день</span><i></i><span>свежая выпечка</span><i></i><span>кофе с собой</span><i></i><span>уютный второй этаж</span><i></i></div>
+        <div class="ribbon-group"><span>своя обжарка</span><i></i><span>завтраки весь день</span><i></i><span>свежая выпечка</span><i></i><span>кофе с собой</span><i></i><span>уютный второй этаж</span><i></i></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-collage reveal">
+          <div class="about-img-main"><img src="assets/img/barista.jpg" alt="Бариста готовит кофе альтернативным способом" loading="lazy"></div>
+          <div class="about-img-small"><img src="assets/img/coffee-2.jpg" alt="Две чашки кофе с латте-артом на деревянном столе" loading="lazy"></div>
+          <div class="round-text" aria-hidden="true">обжарка<br>каждый<br>вторник</div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">О кофейне</span>
+          <h2>Место, куда хочется <em>вернуться.</em></h2>
+          <p class="lead">«Тёплый ветер» начинался с одной кофемолки и большой любви к зерну. Сегодня у нас по-прежнему небольшая кофейня, где каждого гостя знают по имени — или по любимому напитку.</p>
+          <p class="lead" style="margin-top:16px">Мы сами обжариваем кофе, сами печём и сами выбираем каждую позицию в меню. Поэтому можем честно сказать, из чего всё сделано.</p>
+          <div class="about-facts">
+            <div class="fact"><span class="fact-num">01</span><div><b>Своя обжарка</b><span>Небольшие партии, свежий кофе каждую неделю.</span></div></div>
+            <div class="fact"><span class="fact-num">02</span><div><b>Пекарня с утра</b><span>Круассаны, банановый хлеб и тарты — из печи.</span></div></div>
+            <div class="fact"><span class="fact-num">03</span><div><b>Завтраки весь день</b><span>Сырники, скрэмбл и авокадо-тост в любое время.</span></div></div>
+            <div class="fact"><span class="fact-num">04</span><div><b>Место для своих</b><span>Тихий второй этаж, лэптоп-зона и много света.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow light">Меню</span>
+            <h2 style="margin-top:18px">То, ради чего <em>возвращаются</em></h2>
+          </div>
+          <p class="lead">Основное меню — ниже. Сезонные позиции и выпечку дня ищите на стойке.</p>
+        </div>
+
+        <div class="menu-layout">
+          <div class="reveal">
+            <div class="tabs" role="tablist" aria-label="Разделы меню">
+              <button class="tab" id="tab-coffee" role="tab" aria-selected="true" aria-controls="panel-coffee" type="button">Кофе</button>
+              <button class="tab" id="tab-breakfast" role="tab" aria-selected="false" aria-controls="panel-breakfast" type="button" tabindex="-1">Завтраки</button>
+              <button class="tab" id="tab-desserts" role="tab" aria-selected="false" aria-controls="panel-desserts" type="button" tabindex="-1">Десерты</button>
+            </div>
+
+            <div class="menu-panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+              <div class="menu-list">
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Фильтр «Эфиопия»</span><span class="menu-item-dots"></span><span class="menu-item-price">320 ₽</span></div><span class="menu-item-desc">Цветочный, абрикос, чёрный чай. V60 или Aeropress.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Латте</span><span class="menu-item-dots"></span><span class="menu-item-price">290 ₽</span></div><span class="menu-item-desc">На альтернативном или коровьем молоке.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Капучино</span><span class="menu-item-dots"></span><span class="menu-item-price">260 ₽</span></div><span class="menu-item-desc">Классика с плотным бархатным молоком.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Флэт уайт</span><span class="menu-item-dots"></span><span class="menu-item-price">280 ₽</span></div><span class="menu-item-desc">Двойное эспрессо и минимум молока.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Раф ваниль-лаванда</span><span class="menu-item-dots"></span><span class="menu-item-price">340 ₽</span></div><span class="menu-item-desc">Авторский рецепт: сливки, ваниль, сушёная лаванда.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Эспрессо-тоник</span><span class="menu-item-dots"></span><span class="menu-item-price">310 ₽</span></div><span class="menu-item-desc">Летний хит, который мы оставили на зиму.</span></div>
+              </div>
+              <p class="menu-note">Любой напиток можно сделать с растительным молоком — +40 ₽. Свой стакан — −20 ₽.</p>
+            </div>
+
+            <div class="menu-panel" id="panel-breakfast" role="tabpanel" aria-labelledby="tab-breakfast" hidden>
+              <div class="menu-list">
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Сырники с ягодным соусом</span><span class="menu-item-dots"></span><span class="menu-item-price">390 ₽</span></div><span class="menu-item-desc">Три домашних сырника, сметана, вишня.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Скрэмбл на бриоши</span><span class="menu-item-dots"></span><span class="menu-item-price">420 ₽</span></div><span class="menu-item-desc">Три яйца, сливочный крем, зелёный лук.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Авокадо-тост</span><span class="menu-item-dots"></span><span class="menu-item-price">450 ₽</span></div><span class="menu-item-desc">На цельнозерновом хлебе, с яйцом пашот и семенами.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Овсяная каша с грушей</span><span class="menu-item-dots"></span><span class="menu-item-price">290 ₽</span></div><span class="menu-item-desc">На молоке или воде, с карамельной грушей.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Гранола с йогуртом</span><span class="menu-item-dots"></span><span class="menu-item-price">310 ₽</span></div><span class="menu-item-desc">Домашняя гранола, сезонные фрукты, мёд.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Круассан-сэндвич</span><span class="menu-item-dots"></span><span class="menu-item-price">370 ₽</span></div><span class="menu-item-desc">Индейка, сыр, горчично-медовый соус.</span></div>
+              </div>
+              <p class="menu-note">Завтраки готовим весь день. Можно взять с собой.</p>
+            </div>
+
+            <div class="menu-panel" id="panel-desserts" role="tabpanel" aria-labelledby="tab-desserts" hidden>
+              <div class="menu-list">
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Круассан классический</span><span class="menu-item-dots"></span><span class="menu-item-price">190 ₽</span></div><span class="menu-item-desc">Много слоёв, много масла — как должно быть.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Круассан с миндалём</span><span class="menu-item-dots"></span><span class="menu-item-price">240 ₽</span></div><span class="menu-item-desc">Франжипан и хрустящие лепестки миндаля.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Тарт с лимоном</span><span class="menu-item-dots"></span><span class="menu-item-price">320 ₽</span></div><span class="menu-item-desc">Песочная основа, лимонный курд, меренга.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Киш с грибами и сыром</span><span class="menu-item-dots"></span><span class="menu-item-price">340 ₽</span></div><span class="menu-item-desc">Подаём слегка тёплым, с пряной зеленью.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Банановый хлеб</span><span class="menu-item-dots"></span><span class="menu-item-price">210 ₽</span></div><span class="menu-item-desc">С грецким орехом и щепоткой кардамона.</span></div>
+                <div class="menu-item"><div class="menu-item-top"><span class="menu-item-name">Печенье с шоколадом</span><span class="menu-item-dots"></span><span class="menu-item-price">120 ₽</span></div><span class="menu-item-desc">Мягкое внутри, с крупными кусочками шоколада.</span></div>
+              </div>
+              <p class="menu-note">Вся выпечка — собственного производства, без полуфабрикатов.</p>
+            </div>
+          </div>
+
+          <div class="menu-media reveal">
+            <div class="menu-media-img"><img src="assets/img/coffee-3.jpg" alt="Свежеобжаренные кофейные зёрна крупным планом" loading="lazy"></div>
+            <div class="menu-card">
+              <small>Наше зерно</small>
+              <b>Обжариваем по вторникам</b>
+              <p>Берём небольшие партии, чтобы кофе в чашке всегда был свежим.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atmosphere">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Атмосфера</span>
+            <h2 style="margin-top:18px">Здесь хорошо <em style="color:var(--accent);font-style:italic">просто быть</em></h2>
+          </div>
+          <p class="lead">Большие окна, тёплый свет, любимая музыка — и никакой спешки. Работайте, встречайтесь или читайте у окна.</p>
+        </div>
+        <div class="gallery reveal">
+          <figure class="gallery-item g-tall" style="margin:0"><img src="assets/img/interior.jpg" alt="Интерьер кофейни: деревянные столики, зелень и тёплый свет" loading="lazy"><figcaption>Зал</figcaption></figure>
+          <figure class="gallery-item" style="margin:0"><img src="assets/img/coffee-1.jpg" alt="Друзья чокаются чашками кофе с латте-артом" loading="lazy"><figcaption>Встречи</figcaption></figure>
+          <div class="gallery-quote">
+            <span class="big">«Приходите завтракать. Остальное приложится».</span>
+            <p>Каждое утро у нас пахнет круассанами и свежемолотым кофе. Загляните по пути на работу — или никуда не спешите.</p>
+          </div>
+          <figure class="gallery-item g-wide" style="margin:0"><img src="assets/img/barista.jpg" alt="Бариста заваривает фильтр-кофе" loading="lazy"><figcaption>Ритуал</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="wrap contacts-grid">
+        <div class="reveal">
+          <span class="eyebrow">Контакты</span>
+          <h2>Встретимся <em style="color:var(--accent);font-style:italic">в «Тёплом ветре»</em></h2>
+          <p class="lead">Забронируйте стол на завтрак или просто заходите на чашку кофе — мы рядом.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-12a7 7 0 1 0-14 0c0 6.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
+              <div><small>Адрес</small><b>г. Барнаул, ул. Пушкина, 12</b><span>Центр города, 3 минуты от площади</span></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+              <div><small>Часы работы</small><b>Пн–Пт 08:00–22:00</b><span>Суббота и воскресенье: 09:00–23:00</span></div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+              <div><small>Телефон</small><b>+7 (000) 000-00-00</b><span>Здесь будет ваш номер</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal" id="booking">
+          <form id="booking-form" novalidate>
+            <h3>Забронировать стол</h3>
+            <p>Оставьте заявку — перезвоним и подтвердим бронь.</p>
+            <div class="field-row">
+              <div class="field"><label for="bf-name">Имя</label><input id="bf-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+              <div class="field"><label for="bf-phone">Телефон</label><input id="bf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="bf-date">Дата</label><input id="bf-date" name="date" type="date" required></div>
+              <div class="field"><label for="bf-time">Время</label><input id="bf-time" name="time" type="time" min="08:00" max="22:00" value="10:00" required></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="bf-guests">Гостей</label>
+                <select id="bf-guests" name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Больше 6</option></select>
+              </div>
+              <div class="field"><label for="bf-zone">Где удобнее</label>
+                <select id="bf-zone" name="zone"><option>В зале</option><option>На втором этаже</option><option>У окна</option><option>Как получится</option></select>
+              </div>
+            </div>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демо-форма: данные никуда не отправляются.</p>
+            <button class="btn btn-solid" type="submit">Забронировать
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <div class="form-success" id="booking-success" role="status" aria-live="polite">
+            <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
+            <h3>Заявка принята!</h3>
+            <p>Это демо-форма. В рабочей версии заявка мгновенно придёт вам в Telegram или на почту — и её можно будет обрабатывать в один клик.</p>
+            <button class="btn btn-dark" type="button" id="booking-reset">Заполнить ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="#top" class="brand" aria-label="Тёплый ветер — наверх">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9Z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6H16"/><path d="M7.5 5.2c-.7-.8.4-1.4 0-2.2M10.5 5.2c-.7-.8.4-1.4 0-2.2M13.5 5.2c-.7-.8.4-1.4 0-2.2"/></svg></span>
+          <span class="brand-text"><b>тёплый ветер</b><small>coffee &amp; bakery</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="#about">О кофейне</a><a href="#menu">Меню</a><a href="#atmosphere">Атмосфера</a><a href="#contacts">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> «Тёплый ветер». Демо-концепт: бренд, цены и контакты вымышлены.</span>
+        <span>Фото: Unsplash · Дизайн и вёрстка: «Первый экран»</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var onScroll = function () {
+        if (window.scrollY > 24) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var burger = document.getElementById('burger');
+      var nav = document.getElementById('nav');
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        document.body.classList.toggle('menu-open', open);
+      }
+      burger.addEventListener('click', function () {
+        setMenu(!nav.classList.contains('open'));
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 860) setMenu(false);
+      });
+
+      /* tabs */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      function activateTab(tab) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          t.tabIndex = selected ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !selected;
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { activateTab(tab); });
+        tab.addEventListener('keydown', function (e) {
+          var i = tabs.indexOf(tab), next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') next = tabs[0];
+          if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); activateTab(next); next.focus(); }
+        });
+      });
+
+      /* reveal on scroll */
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* booking demo form */
+      var form = document.getElementById('booking-form');
+      var card = form.closest('.form-card');
+      var success = document.getElementById('booking-success');
+      var dateInput = document.getElementById('bf-date');
+      if (dateInput) {
+        var d = new Date();
+        var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        dateInput.min = iso;
+        dateInput.value = iso;
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        card.classList.add('sent');
+        success.classList.add('is-on');
+        success.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      });
+      document.getElementById('booking-reset').addEventListener('click', function () {
+        card.classList.remove('sent');
+        success.classList.remove('is-on');
+        form.reset();
+        if (dateInput && dateInput.value === '') dateInput.value = dateInput.min || '';
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
